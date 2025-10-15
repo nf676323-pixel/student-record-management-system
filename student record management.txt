@@ -1,0 +1,137 @@
+#include <iostream>
+#include <string>
+using namespace std;
+// Structure for a Node (Student Record)
+struct Node {
+    int rollNo;
+    string name;
+    float marks;
+    Node* next;
+};
+// Function to create a new node
+Node* createNode(int roll, string n, float m) {
+    Node* newNode = new Node();
+    newNode->rollNo = roll;
+    newNode->name = n;
+    newNode->marks = m;
+    newNode->next = NULL;
+    return newNode;
+}
+// Function to add a student at the end
+void addStudent(Node*& head, int roll, string name, float marks) {
+    Node* newNode = createNode(roll, name, marks);
+    if (head == NULL) {
+        head = newNode;
+        return;
+    }
+    Node* temp = head;
+    while (temp->next != NULL)
+        temp = temp->next;
+    temp->next = newNode;
+}
+// Function to display all student records
+void displayStudents(Node* head) {
+    if (head == NULL) {
+        cout << "\nNo student records found.\n";
+        return;
+    }
+    cout << "\n--- Student Records ---\n";
+    Node* temp = head;
+    while (temp != NULL) {
+        cout << "Roll No: " << temp->rollNo 
+             << " | Name: " << temp->name 
+             << " | Marks: " << temp->marks << endl;
+        temp = temp->next;
+    }
+}
+// Function to search for a student by roll number
+void searchStudent(Node* head, int roll) {
+    Node* temp = head;
+    int pos = 1;
+    while (temp != NULL) {
+        if (temp->rollNo == roll) {
+            cout << "\nRecord Found at position " << pos << ":\n";
+            cout << "Roll No: " << temp->rollNo 
+                 << " | Name: " << temp->name 
+                 << " | Marks: " << temp->marks << endl;
+            return;
+        }
+        temp = temp->next;
+        pos++;
+    }
+    cout << "\nRecord not found!\n";
+}
+// Function to delete a student record by roll number
+void deleteStudent(Node*& head, int roll) {
+    if (head == NULL) {
+        cout << "No records to delete.\n";
+        return;
+    }
+    // If the first node is to be deleted
+    if (head->rollNo == roll) {
+        Node* temp = head;
+        head = head->next;
+        delete temp;
+        cout << "Record deleted successfully.\n";
+        return;
+    }
+    // For other nodes
+    Node* temp = head;
+    while (temp->next != NULL && temp->next->rollNo != roll)
+        temp = temp->next;
+    if (temp->next == NULL) {
+        cout << "Record not found.\n";
+        return;
+    }
+    Node* nodeToDelete = temp->next;
+    temp->next = nodeToDelete->next;
+    delete nodeToDelete;
+    cout << "Record deleted successfully.\n";
+}
+// Main Function
+int main() {
+    Node* head = NULL;
+    int choice, roll;
+    string name;
+    float marks;
+    while (true) {
+        cout << "\n        STUDENT RECORD SYSTEM      \n";
+        cout << "1. Add Student Record\n";
+        cout << "2. Display All Records\n";
+        cout << "3. Search Student by Roll No\n";
+        cout << "4. Delete Student Record\n";
+        cout << "5. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+        switch (choice) {
+            case 1:
+                cout << "Enter Roll No: ";
+                cin >> roll;
+                cout << "Enter Name: ";
+                cin.ignore();
+                getline(cin, name);
+                cout << "Enter Marks: ";
+                cin >> marks;
+                addStudent(head, roll, name, marks);
+                break;
+            case 2:
+                displayStudents(head);
+                break;
+            case 3:
+                cout << "Enter Roll No to Search: ";
+                cin >> roll;
+                searchStudent(head, roll);
+                break;
+            case 4:
+                cout << "Enter Roll No to Delete: ";
+                cin >> roll;
+                deleteStudent(head, roll);
+                break;
+            case 5:
+                cout << "Exiting... Goodbye!\n";
+                return 0;
+            default:
+                cout << "Invalid choice! Try again.\n";
+        }
+    }
+} 
